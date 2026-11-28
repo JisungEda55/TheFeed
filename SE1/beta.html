@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>해솔 시리즈 Beta</title>
+  <link rel="icon" type="image/png" href="https://i.ibb.co/sj484q8/Feed.webp">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <style>
+    /* 모바일 최적화 추가 및 개선된 CSS 스타일 */
+body {
+  font-family: 'Pretendard';
+  line-height: 1.6;
+  margin: 20px;
+  background-color: #2272eb;
+  color: #010101;
+}
+.header {
+  font-weight: 700;
+  font-size: 1.2em;
+  text-align: right;
+  color: #fff;
+}
+.main-title {
+  text-align: left;
+  font-size: 2.5em;
+  margin-bottom: 10px;
+  margin-top: 5px;
+  font-weight: 800;
+  color: #ffffff;
+}
+.tts-button {
+  margin: 15px 0;
+  padding: 5px;
+  background-color: white;
+  color: #0d0d0d;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  font-weight: 600;
+  text-align: center;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tts-button svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* MMS-TTS 모델 로딩 상태 */
+.tts-button:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+.tts-status {
+  width: min(100%, 260px);
+  margin: -7px 0 12px;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.tts-progress {
+  display: block;
+  width: 100%;
+  height: 4px;
+  margin-top: 5px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+}
+.tts-progress[hidden] {
+  display: none;
+}
+.tts-progress-fill {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: #ffffff;
+  transition: width 160ms ease;
+}
+
+.author {
+  font-size: 1em;
+  font-weight: 600;
+  text-align: right;
+  color: #ffffff;
+}
+h2 {
+  font-size: 1.6em;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  font-weight: 700;
+  text-align: left;
+}
+.subtitle {
+  font-size: 13px;
+  text-align: center;
+  font-weight: 500;
+  color: #010101;
+}
+.content {
+  margin-top: 15px;
+  padding: 15px;
+  background-color: #f2f2f7;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  font-weight: 600;
+  text-align: left;
+}
+.content p {
+  margin-bottom: 10px;
+  font-size: 1em;
+  font-weight: 600;
+}
+.footer {
+  text-align: center;
+  margin-top: 10px;
+  margin-bottom: 20px;
+  color: #ffffff;
+}
+.footer a {
+  margin: 5px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 20px;
+}
+.footer a:hover {
+  text-decoration: underline;
+}
+.footer-text {
+  font-weight: 600;
+  font-size: 13px;
+}
+.image-wrapper {
+  text-align: center;
+  margin-bottom: 15px;
+}
+.image-wrapper img {
+  max-width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* 730px 이상 화면에서의 스타일 설정 */
+@media (min-width: 731px) {
+  body {
+    margin: 0 auto;
+    max-width: 730px;
+    background-color: #2272eb;
+    padding: 20px;
+  }
+  .header {
+    font-size: 1.5em;
+    text-align: right;
+    margin-top: -12px;
+  }
+  .main-title {
+    text-align: left;
+    font-size: 2.93em;
+    margin-bottom: 10px;
+    margin-top: 5px;
+  }
+  .author {
+    font-size: 1.2em;
+    text-align: right;
+  }
+  h2 {
+    font-size: 1.8em;
+    margin-top: 30px;
+    margin-bottom: 10px;
+    text-align: left;
+  }
+  .subtitle {
+    font-size: 13.9px;
+    text-align: center;
+  }
+  .content {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: #f2f2f7;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  .content p {
+    margin-bottom: 10px;
+    font-size: 1.1em;
+  }
+  .footer {
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 20px;
+  }
+  .footer a {
+    margin: 5px;
+    font-size: 24px;
+  }
+  .footer-text {
+    font-size: 13.9px;
+  }
+  .image-wrapper {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .image-wrapper img {
+    max-width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* 385px 이하 화면에서의 스타일 설정 */
+@media (max-width: 385px) {
+  body {
+    margin: 0 auto;
+    padding: 15px;
+    background-color: #2272eb;
+  }
+  .header {
+    font-size: 1.2em;
+    text-align: center;
+    margin-top: 0;
+  }
+  .main-title {
+    font-size: 2em;
+    text-align: center;
+  }
+  .author {
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  h2 {
+    font-size: 1.4em;
+    text-align: left;
+  }
+  .subtitle {
+    font-size: 11px;
+    text-align: center;
+  }
+  .content {
+    padding: 10px;
+  }
+  .content p {
+    font-size: 0.9em;
+  }
+  .footer {
+    margin-bottom: 15px;
+  }
+  .footer a {
+    font-size: 18px;
+  }
+  .footer-text {
+    font-size: 11px;
+  }
+  .image-wrapper img {
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+  </style>
+<!-- 한글을 MMS-TTS 입력용 로마자로 바꾸는 경량 라이브러리 -->
+<script src="https://cdn.jsdelivr.net/npm/aromanize@0.1.5/aromanize.min.js"></script>
+<script type="module">
+  const MODEL_ID = 'Xenova/mms-tts-kor';
+  const MODEL_WEIGHT_SIZE = '약 38.4 MB';
+  const LIBRARY_URL = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1';
+
+  const IDLE_ICON = `<svg width="24px" height="24px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#2272eb"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <circle cx="10" cy="6" r="4" stroke="#2272eb" stroke-width="1.5"></circle> <path d="M18 17.5C18 19.9853 18 22 10 22C2 22 2 19.9853 2 17.5C2 15.0147 5.58172 13 10 13C14.4183 13 18 15.0147 18 17.5Z" stroke="#2272eb" stroke-width="1.5"></path> <path d="M19 2C19 2 21 3.2 21 6C21 8.8 19 10 19 10" stroke="#2272eb" stroke-width="1.5" stroke-linecap="round"></path> <path d="M17 4C17 4 18 4.6 18 6C18 7.4 17 8 17 8" stroke="#2272eb" stroke-width="1.5" stroke-linecap="round"></path> </g></svg>`;
+  const ACTIVE_ICON = `<svg width="24px" height="24px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#eb2222"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round" stroke="#CCCCCC" stroke-width="0.048"></g><g id="SVGRepo_iconCarrier"> <circle cx="10" cy="6" r="4" stroke="#eb2222" stroke-width="1.92"></circle> <path d="M18 17.5C18 19.9853 18 22 10 22C2 22 2 19.9853 2 17.5C2 15.0147 5.58172 13 10 13C14.4183 13 18 15.0147 18 17.5Z" stroke="#eb2222" stroke-width="1.92"></path> <path d="M19 2C19 2 21 3.2 21 6C21 8.8 19 10 19 10" stroke="#eb2222" stroke-width="1.92" stroke-linecap="round"></path> <path d="M17 4C17 4 18 4.6 18 6C18 7.4 17 8 17 8" stroke="#eb2222" stroke-width="1.92" stroke-linecap="round"></path> </g></svg>`;
+
+  const ttsButton = document.createElement('button');
+  ttsButton.className = 'tts-button';
+  ttsButton.type = 'button';
+  ttsButton.innerHTML = IDLE_ICON;
+  ttsButton.disabled = true;
+  ttsButton.title = '한국어 AI 음성으로 읽기';
+  ttsButton.setAttribute('aria-label', '한국어 AI 음성으로 읽기');
+
+  const mainTitle = document.querySelector('.main-title');
+  mainTitle.insertAdjacentElement('afterend', ttsButton);
+
+  const statusBox = document.createElement('div');
+  statusBox.className = 'tts-status';
+  statusBox.setAttribute('role', 'status');
+  statusBox.setAttribute('aria-live', 'polite');
+  statusBox.innerHTML = `
+    <span class="tts-status-text">한국어 음성 모델을 준비하고 있습니다.</span>
+    <span class="tts-progress" hidden><span class="tts-progress-fill"></span></span>
+  `;
+  ttsButton.insertAdjacentElement('afterend', statusBox);
+
+  const statusText = statusBox.querySelector('.tts-status-text');
+  const progressTrack = statusBox.querySelector('.tts-progress');
+  const progressFill = statusBox.querySelector('.tts-progress-fill');
+
+  const audioPlayer = new Audio();
+  audioPlayer.preload = 'auto';
+
+  let synthesizer = null;
+  let audioUrl = null;
+  let audioReady = false;
+  let isPlaying = false;
+  let isGenerating = false;
+  let initPromise = null;
+
+  function setStatus(message, progress = null) {
+    statusText.textContent = message;
+    if (Number.isFinite(progress)) {
+      progressTrack.hidden = false;
+      progressFill.style.width = `${Math.max(0, Math.min(100, progress))}%`;
+    } else {
+      progressTrack.hidden = true;
+      progressFill.style.width = '0%';
+    }
+  }
+
+  function setButtonActive(active) {
+    ttsButton.innerHTML = active ? ACTIVE_ICON : IDLE_ICON;
+    ttsButton.setAttribute('aria-label', active ? '음성 읽기 중지' : '한국어 AI 음성으로 읽기');
+    ttsButton.title = active ? '음성 읽기 중지' : '한국어 AI 음성으로 읽기';
+  }
+
+  function resetPlaybackState() {
+    isPlaying = false;
+    setButtonActive(false);
+  }
+
+  // 다운로드된 모델과 ONNX Runtime WASM 파일을 브라우저 Cache Storage에 보관합니다.
+  async function preparePersistentStorage() {
+    try {
+      if (navigator.storage && typeof navigator.storage.persist === 'function') {
+        return await navigator.storage.persist();
+      }
+    } catch (error) {
+      console.warn('브라우저 저장소 영구 보관 요청을 완료하지 못했습니다.', error);
+    }
+    return false;
+  }
+
+  function onModelProgress(info) {
+    if (!info) return;
+
+    if (info.status === 'progress_total') {
+      const percent = Number.isFinite(info.progress) ? info.progress : 0;
+      const loaded = Number.isFinite(info.loaded) ? (info.loaded / 1048576).toFixed(1) : null;
+      const total = Number.isFinite(info.total) && info.total > 0
+        ? (info.total / 1048576).toFixed(1)
+        : null;
+      const sizeText = loaded && total ? ` · ${loaded}/${total} MB` : '';
+      setStatus(`AI 모델 다운로드 및 초기화 중 · ${Math.round(percent)}%${sizeText}`, percent);
+    } else if (info.status === 'progress' && Number.isFinite(info.progress)) {
+      const file = info.file ? String(info.file).split('/').pop() : '모델 파일';
+      setStatus(`${file} 다운로드 중 · ${Math.round(info.progress)}%`, info.progress);
+    } else if (info.status === 'initiate') {
+      const file = info.file ? String(info.file).split('/').pop() : '파일';
+      setStatus(`${file} 다운로드 준비 중…`, 0);
+    }
+  }
+
+  async function initModel() {
+    if (initPromise) return initPromise;
+
+    initPromise = (async () => {
+      if (!window.isSecureContext) {
+        throw new Error('이 HTML 파일을 직접 열지 말고 GitHub Pages(HTTPS) 또는 localhost에서 실행해 주세요. 브라우저의 모델 캐시와 모듈 로딩은 보안 연결에서 동작합니다.');
+      }
+      if (!window.Aromanize || typeof window.Aromanize.romanize !== 'function') {
+        throw new Error('한글 입력 변환 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 새로고침해 주세요.');
+      }
+
+      setStatus(`한국어 AI 모델을 불러오는 중입니다. 첫 접속 시 가중치 ${MODEL_WEIGHT_SIZE}를 다운로드합니다.`, 0);
+      const storagePersisted = await preparePersistentStorage();
+
+      const { pipeline, env } = await import(LIBRARY_URL);
+      env.useBrowserCache = true;
+      env.useWasmCache = true;
+
+      // q8: 8비트 양자화 / WASM: WebGPU 지원 여부에 따른 실행 편차를 줄이는 호환성 우선 경로
+      synthesizer = await pipeline('text-to-speech', MODEL_ID, {
+        device: 'wasm',
+        dtype: 'q8',
+        progress_callback: onModelProgress,
+      });
+
+      ttsButton.disabled = false;
+      setButtonActive(false);
+      setStatus(
+        storagePersisted
+          ? '한국어 AI 음성 엔진 준비 완료 · q8 · 브라우저 저장소 보존 요청 승인'
+          : '한국어 AI 음성 엔진 준비 완료 · q8 · 브라우저 캐시 사용 중',
+        100
+      );
+    })();
+
+    try {
+      await initPromise;
+    } catch (error) {
+      console.error('MMS-TTS 모델 초기화 실패:', error);
+      setStatus(`모델을 불러오지 못했습니다: ${error.message || error}`);
+      ttsButton.disabled = true;
+      initPromise = null;
+    }
+  }
+
+  // MMS-TTS 한국어 어휘에는 숫자 문자가 없으므로 숫자를 먼저 한글 수사로 정규화합니다.
+  const SINO_DIGITS = ['영', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구'];
+  const SMALL_UNITS = ['', '십', '백', '천'];
+  const LARGE_UNITS = ['', '만', '억', '조', '경', '해', '자', '양'];
+
+  function integerToSinoKorean(value) {
+    let digits = String(value).replace(/,/g, '').replace(/^0+(?=\d)/, '');
+    if (!digits || /^0+$/.test(digits)) return '영';
+
+    const groups = [];
+    while (digits.length) {
+      const group = digits.slice(-4);
+      digits = digits.slice(0, -4);
+      let groupText = '';
+
+      for (let place = 0; place < group.length; place++) {
+        const digit = Number(group[group.length - 1 - place]);
+        if (!digit) continue;
+        const digitText = (place > 0 && digit === 1) ? '' : SINO_DIGITS[digit];
+        groupText = `${digitText}${SMALL_UNITS[place]}${groupText}`;
+      }
+
+      if (groupText) groups.unshift(`${groupText}${LARGE_UNITS[groups.length] || ''}`);
+      else groups.unshift('');
+    }
+    return groups.filter(Boolean).join(' ');
+  }
+
+  function numberToKoreanReading(rawValue) {
+    const value = String(rawValue).replace(/,/g, '');
+    if (value.includes('.')) {
+      const [integerPart, decimalPart] = value.split('.');
+      const decimals = Array.from(decimalPart || '').map(digit => SINO_DIGITS[Number(digit)]).join(' ');
+      return `${integerToSinoKorean(integerPart)} 점 ${decimals}`.trim();
+    }
+    return integerToSinoKorean(value);
+  }
+
+  function integerToNativeKorean(value) {
+    const number = Number(String(value).replace(/,/g, ''));
+    if (!Number.isInteger(number) || number < 1 || number > 99) {
+      return integerToSinoKorean(value);
+    }
+    const tens = ['', '열', '스물', '서른', '마흔', '쉰', '예순', '일흔', '여든', '아흔'];
+    const ones = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉'];
+    if (number < 10) return ones[number];
+    const ten = Math.floor(number / 10);
+    const one = number % 10;
+    if (ten === 2 && one === 0) return '스무';
+    return `${tens[ten]}${ones[one]}`;
+  }
+
+  function normalizeKoreanNumbers(text) {
+    let result = text;
+
+    // 날짜 표기: 2024.11.03 / 2024-11-03 → 이천이십사 년 십일 월 삼 일
+    result = result.replace(/(\d{4})[./-](\d{1,2})[./-](\d{1,2})/g,
+      (_, year, month, day) => `${integerToSinoKorean(year)}년 ${integerToSinoKorean(month)}월 ${integerToSinoKorean(day)}일`);
+
+    // 순우리말 수사를 사용하는 대표적인 단위·분류사와 시각의 시(時)
+    result = result.replace(/(\d[\d,]*)(\s*)(개|명|살|마리|잔|권|장|대|곳|채|벌|병|송이|포기|자루|시)/g,
+      (_, number, _space, unit) => `${integerToNativeKorean(number)} ${unit}`);
+
+    // 제2호·제3여객터미널과 1번째·2번째 같은 서수
+    result = result.replace(/제\s*(\d[\d,]*)/g,
+      (_, number) => `제 ${integerToSinoKorean(number)}`);
+    result = result.replace(/(\d[\d,]*)\s*번째/g, (_, number) => {
+      const n = Number(number.replace(/,/g, ''));
+      const ordinals = { 1: '첫', 2: '두', 3: '세', 4: '네' };
+      return `${ordinals[n] || integerToSinoKorean(number)} 번째`;
+    });
+
+    // 퍼센트와 일반 정수·소수·단위가 붙은 숫자
+    result = result.replace(/(\d[\d,]*(?:\.\d+)?)\s*%/g,
+      (_, number) => `${numberToKoreanReading(number)} 퍼센트`);
+    result = result.replace(/\d[\d,]*(?:\.\d+)?/g,
+      number => numberToKoreanReading(number));
+
+    return result;
+  }
+
+  // 긴 문장은 여러 구간으로 나누어 추론해 메모리 사용량과 실패 위험을 낮춥니다.
+  function splitSpeechText(text, maxLength = 230) {
+    const normalized = text
+      .replace(/\u00a0/g, ' ')
+      .replace(/[\t ]+/g, ' ')
+      .replace(/\s*\n+\s*/g, ' ')
+      .trim();
+    if (!normalized) return [];
+
+    const sentences = normalized.match(/[^.!?。！？]+[.!?。！？]?/gu) || [normalized];
+    const chunks = [];
+    let current = '';
+
+    for (const rawSentence of sentences) {
+      const sentence = rawSentence.trim();
+      if (!sentence) continue;
+      const words = sentence.split(/\s+/u);
+
+      for (const word of words) {
+        if (word.length > maxLength) {
+          if (current) {
+            chunks.push(current);
+            current = '';
+          }
+          const chars = Array.from(word);
+          for (let i = 0; i < chars.length; i += maxLength) {
+            chunks.push(chars.slice(i, i + maxLength).join(''));
+          }
+          continue;
+        }
+
+        const candidate = current ? `${current} ${word}` : word;
+        if (candidate.length > maxLength && current) {
+          chunks.push(current);
+          current = word;
+        } else {
+          current = candidate;
+        }
+      }
+
+      // 문장 경계에서 적절히 끊어 운율을 보존합니다.
+      if (current) {
+        chunks.push(current);
+        current = '';
+      }
+    }
+
+    if (current) chunks.push(current);
+    return chunks;
+  }
+
+  function encodeWAV(samples, sampleRate) {
+    const buffer = new ArrayBuffer(44 + samples.length * 2);
+    const view = new DataView(buffer);
+    const writeString = (offset, value) => {
+      for (let i = 0; i < value.length; i++) {
+        view.setUint8(offset + i, value.charCodeAt(i));
+      }
+    };
+
+    writeString(0, 'RIFF');
+    view.setUint32(4, 36 + samples.length * 2, true);
+    writeString(8, 'WAVE');
+    writeString(12, 'fmt ');
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * 2, true);
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+    writeString(36, 'data');
+    view.setUint32(40, samples.length * 2, true);
+
+    let offset = 44;
+    for (let i = 0; i < samples.length; i++, offset += 2) {
+      const sample = Math.max(-1, Math.min(1, samples[i]));
+      view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true);
+    }
+
+    return new Blob([view], { type: 'audio/wav' });
+  }
+
+  function getReadableText() {
+    const content = document.querySelector('.content');
+    if (!content) return '';
+
+    // 문서 내 제목과 문단을 원래 순서대로 모읍니다.
+    return Array.from(content.querySelectorAll('h2, p'))
+      .map(element => element.innerText.trim())
+      .filter(Boolean)
+      .join('\n');
+  }
+
+  async function generateSpeech() {
+    const sourceText = getReadableText();
+    if (!sourceText) {
+      setStatus('읽을 텍스트가 없습니다.');
+      return;
+    }
+
+    const normalizedText = normalizeKoreanNumbers(sourceText);
+    const chunks = splitSpeechText(normalizedText);
+    if (!chunks.length) {
+      setStatus('음성으로 변환할 문장을 찾지 못했습니다.');
+      return;
+    }
+
+    isGenerating = true;
+    audioReady = false;
+    ttsButton.disabled = true;
+    setButtonActive(true);
+    setStatus(`음성 생성 중 · 0/${chunks.length} 구간`, 100);
+
+    try {
+      const audioParts = [];
+      let sampleRate = 16000;
+      let totalSamples = 0;
+      const silence = Math.round(sampleRate * 0.12);
+
+      for (let i = 0; i < chunks.length; i++) {
+        setStatus(`음성 생성 중 · ${i + 1}/${chunks.length} 구간`, ((i) / chunks.length) * 100);
+
+        // MMS-TTS 한국어 체크포인트는 로마자 입력을 사용하므로 한글을 먼저 변환합니다.
+        const romanizedText = window.Aromanize.romanize(chunks[i]).trim();
+        if (!romanizedText) continue;
+
+        const output = await synthesizer(romanizedText);
+        if (!output || !output.audio || !output.audio.length) {
+          throw new Error(`${i + 1}번째 문장에서 오디오 데이터가 생성되지 않았습니다.`);
+        }
+
+        sampleRate = output.sampling_rate || sampleRate;
+        audioParts.push(output.audio);
+        totalSamples += output.audio.length;
+        if (i < chunks.length - 1) totalSamples += Math.round(sampleRate * 0.12);
+      }
+
+      if (!audioParts.length) {
+        throw new Error('변환 가능한 음성 데이터가 없습니다.');
+      }
+
+      const pauseSamples = Math.round(sampleRate * 0.12);
+      const mergedAudio = new Float32Array(totalSamples);
+      let offset = 0;
+      audioParts.forEach((part, index) => {
+        mergedAudio.set(part, offset);
+        offset += part.length;
+        if (index < audioParts.length - 1) offset += pauseSamples;
+      });
+
+      const wavBlob = encodeWAV(mergedAudio, sampleRate);
+      if (audioUrl) URL.revokeObjectURL(audioUrl);
+      audioUrl = URL.createObjectURL(wavBlob);
+      audioPlayer.src = audioUrl;
+      audioReady = true;
+
+      setStatus('음성 생성 완료 · 재생을 시작합니다.', 100);
+      try {
+        await audioPlayer.play();
+        isPlaying = true;
+        setButtonActive(true);
+        setStatus('한국어 AI 음성 재생 중 · 버튼을 누르면 중지됩니다.', 100);
+      } catch (playError) {
+        // 브라우저가 비동기 생성 후 자동 재생을 차단한 경우 다음 버튼 입력으로 재생합니다.
+        resetPlaybackState();
+        setStatus('음성 생성 완료 · 버튼을 한 번 더 누르면 재생됩니다.', 100);
+      }
+    } catch (error) {
+      console.error('MMS-TTS 음성 생성 실패:', error);
+      audioReady = false;
+      resetPlaybackState();
+      setStatus(`음성 생성에 실패했습니다: ${error.message || error}`);
+    } finally {
+      isGenerating = false;
+      ttsButton.disabled = !synthesizer;
+    }
+  }
+
+  ttsButton.addEventListener('click', async () => {
+    if (isGenerating || !synthesizer) return;
+
+    if (isPlaying) {
+      audioPlayer.pause();
+      audioPlayer.currentTime = 0;
+      resetPlaybackState();
+      setStatus('재생을 중지했습니다. 버튼을 누르면 다시 재생됩니다.', 100);
+      return;
+    }
+
+    if (audioReady) {
+      try {
+        audioPlayer.currentTime = 0;
+        await audioPlayer.play();
+        isPlaying = true;
+        setButtonActive(true);
+        setStatus('한국어 AI 음성 재생 중 · 버튼을 누르면 중지됩니다.', 100);
+      } catch (error) {
+        setStatus(`재생할 수 없습니다: ${error.message || error}`);
+      }
+      return;
+    }
+
+    await generateSpeech();
+  });
+
+  audioPlayer.addEventListener('ended', () => {
+    resetPlaybackState();
+    setStatus('읽기가 끝났습니다 · 버튼을 누르면 다시 재생됩니다.', 100);
+  });
+
+  audioPlayer.addEventListener('error', () => {
+    resetPlaybackState();
+    setStatus('오디오 재생 중 오류가 발생했습니다. 다시 읽기를 실행해 주세요.');
+  });
+
+  // 페이지에 접속하면 즉시 모델을 준비하고, 최초 다운로드 후에는 브라우저 캐시를 사용합니다.
+  initModel();
+</script>
+</head>
+<body>
+  <header class="header">
+    Series.02
+  </header>
+  <h1 class="main-title">이 페이지는,<br>음성화 시험 페이지에요</h1>
+  <div class="author">by 신지성</div>
+  
+  <div class="content">
+    <div class="image-wrapper">
+      <img src="https://i.ibb.co/72hq843/a.webp" alt="비행기 티켓 이미지">
+    </div>
+
+  <h2>안녕하세요. TTS Service Test 중입니다.</h2>
+    <p>인천국제공항공사는 연말로 예정된 4단계 확장 공사의 성공적인 완료를 위해 대대적인 시험운영을 진행하고 있어요.<br>인천공항 4단계 확장 공사는 세계 3위의 규모로 거듭나기 위한 계획이에요.<br><br>이번 시험운영은 가상여객 800명과 항공기 2대를 동원하여 실제 운영 상황을 가정해 공항 운영 전반을 종합적으로 점검하는 형태로 진행되었어요.<br>이를 통해 인천국제공항공사는 개장 준비에 미비점이 없는지 꼼꼼히 확인하고 있어요.<br><br>이 날 시험운영을 통해 인천공항은 앞으로 더욱 안전하고 편리한 서비스를 제공할 수 있도록 미비점을 보완해 나갈 계획이예요.<br><br>인천공항 4단계 확장 공사는 지난 2017년부터 약 4.8조 원을 투자해 진행 중인 대규모 프로젝트로, 제2여객터미널 확장과 제4활주로 신설 등을 포함하고 있습니다.<br>이번 확장이 완료되면 연간 여객 수용능력이 기존 7,700만 명에서 1억 600만 명으로 늘어나며, 인천공항은 홍콩과 두바이에 이어 세계 3위의 국제선 수용 규모를 자랑하게 돼요.</p>
+    
+    <h2>이제 공항 서둘러 갈 필요 없어요!</h2>
+    <p>인천국제공항공사가 인천공항의 안면인식 출국 서비스인 ‘스마트패스’의 사전등록 채널을 확대하기 위해 하나은행(하나원큐), 비바리퍼블리카(토스), KB국민은행(KB스타뱅킹), 신한은행(신한SOL뱅크), 우리은행(우리 WON뱅킹)과 ‘스마트패스 활성화 협약’을 체결했어요.<br><br>스마트패스는 지난해 7월 도입된 안면인식 출국 서비스로, 안면정보를 사전등록하면 출국장, 탑승구 등에서 여권, 탑승권을 꺼내지 않고 안면인식만으로 통과할 수 있어 빠르고 편리한 서비스예요.<br><br>인천공항공사는 이번 협약체결 외에도 외교부 정보연계를 통한 스마트패스 등록절차 간소화를 추진할 계획으로, 연내 절차 간소화가 완료되면 스마트패스 전용 모바일 앱(ICN SmartPass)을 통한 등록절차가 기존대비 훨씬 빠르고 간편해질 전망이에요.<br><br>인천국제공항공사 이학재 사장은 “스마트패스를 이용하면 출국 대기시간이 크게 줄어들고 공항 혼잡완화에도 도움이 되는 만큼 여객 분들의 많은 이용을 부탁드린다”며, “앞으로도 등록채널 확대 및 서비스 개선 등 스마트패스의 이용 편의성을 지속 향상시켜 나가겠다”고 말했어요.</p>
+    
+       <h2>Opinion.</h2>
+    <p>이제 인천공항은 연말이 되면 더욱 커진 모습으로 우리에게 다가올 예정이예요, 그리고 연말이 되면 스마트패스를 통해 더욱 빠르고 쾌적하게 출국할 수 있을 예정이예요.<br><br>이제 연휴마다 보이던 길다란 출국대기줄은 더이상 볼 수 없게 될까요?<br><br>하지만 은행들의 홍보가 저조하다고 생각하고, 얼굴정보를 은행 및 공항전산망에 미리 등록해야 한다는 번거로움과 얼굴 등록에 거부감을 갖는 사람들이 있다는 것을 생각해보면, 아직까지는 공항에 미리 가는 게 더 나은 선택지가 될 것 같아요.</p>
+    
+    <h2>감사합니다.</h2>
+    
+    <p class="subtitle">2024.11.03.</p>
+    
+  </div>
+
+  <!-- 푸터 추가 -->
+  <div class="footer">
+    <a href="https://chzzk.naver.com/c68c3e1788d86ff11740edcd7040a8e8" target="_blank"><img src="https://ssl.pstatic.net/static/nng/glive/icon/favicon.png" alt="Chzzk" style="width: 24px; height: 24px;"></a>
+    <a href="https://jisungeda55.github.io/redirect/YouTube/" target="_blank"><img src="https://www.gstatic.com/youtube/img/branding/favicon/favicon_192x192_v2.png" alt="YouTube" style="width: 24px; height: 24px;"></a>
+    <p class="footer-text">© 2024 HaeSolEyo | All Rights Reserved</p>
+  </div>  
+</body>
+</html>
